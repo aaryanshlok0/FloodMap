@@ -117,6 +117,10 @@ def health():
 
 @app.post("/api/flood/generate")
 def generate(req: GenerateRequest):
+    if req.grid_rows is not None and req.grid_rows < 3:
+        raise HTTPException(400, "Grid rows must be at least 3")
+    if req.grid_cols is not None and req.grid_cols < 3:
+        raise HTTPException(400, "Grid columns must be at least 3")
     seed = _seed(req.seed)
     scene = generate_scene(
         seed=seed,
@@ -161,6 +165,10 @@ def generate(req: GenerateRequest):
 
 @app.post("/api/flood/generate-paired")
 def generate_paired(req: PairedRequest):
+    if req.grid_rows is not None and req.grid_rows < 3:
+        raise HTTPException(400, "Grid rows must be at least 3")
+    if req.grid_cols is not None and req.grid_cols < 3:
+        raise HTTPException(400, "Grid columns must be at least 3")
     seed = _seed(req.seed)
     scene_a, scene_b, edge_id, orig, mod, gt_a, gt_b = generate_pair(
         seed=seed,
