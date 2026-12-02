@@ -12,10 +12,10 @@
   --card: #121826;
   --border: #1f2937;
   --code-bg: #0a0f1a;
-  --accent: #6366f1;
-  --accent-2: #8b5cf6;
-  --accent-bg: rgba(99, 102, 241, 0.14);
-  --accent-border: rgba(99, 102, 241, 0.42);
+  --accent: #14b8a6;
+  --accent-2: #06b6d4;
+  --accent-bg: rgba(20, 184, 166, 0.14);
+  --accent-border: rgba(20, 184, 166, 0.42);
   --success: #34d399;
   --warning: #fbbf24;
   --danger: #f87171;
@@ -40,7 +40,7 @@
   padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.06));
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.12), rgba(6, 182, 212, 0.06));
 }
 
 .hero h1 { font-size: 1.75rem; }
@@ -95,7 +95,7 @@
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
 }
 
 .banner {
@@ -192,7 +192,7 @@ button.primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.35);
 }
 button.primary:hover { filter: brightness(1.08); }
 button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
