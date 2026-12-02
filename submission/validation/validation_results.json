@@ -1,0 +1,79 @@
+{
+  "all_sample_checks_passed": true,
+  "sample_tasks": [
+    {
+      "task": "task_accessibility_easy",
+      "checks": {
+        "task_json_valid": true,
+        "image_opens": true,
+        "image_size": [
+          800,
+          800
+        ],
+        "image_mode": "RGB",
+        "question_present": true,
+        "ground_truth_recomputes": true,
+        "ground_truth_matches": true,
+        "answer_consistent": true
+      }
+    },
+    {
+      "task": "task_destination_hard",
+      "checks": {
+        "task_json_valid": true,
+        "image_opens": true,
+        "image_size": [
+          900,
+          900
+        ],
+        "image_mode": "RGB",
+        "question_present": true,
+        "ground_truth_recomputes": true,
+        "ground_truth_matches": true,
+        "answer_consistent": true
+      }
+    },
+    {
+      "task": "task_paired_counterfactual_A",
+      "checks": {
+        "task_json_valid": true,
+        "image_opens": true,
+        "image_size": [
+          800,
+          800
+        ],
+        "image_mode": "RGB",
+        "question_present": true,
+        "ground_truth_recomputes": true,
+        "ground_truth_matches": true,
+        "answer_consistent": true
+      }
+    },
+    {
+      "task": "task_paired_counterfactual_B",
+      "checks": {
+        "task_json_valid": true,
+        "image_opens": true,
+        "image_size": [
+          800,
+          800
+        ],
+        "image_mode": "RGB",
+        "question_present": true,
+        "ground_truth_recomputes": true,
+        "ground_truth_matches": true,
+        "answer_consistent": true
+      }
+    }
+  ],
+  "pytest": {
+    "returncode": 0,
+    "summary": "17 passed in 1.24s",
+    "passed": true
+  },
+  "generated_image_folder": {
+    "directory": "C:\\Users\\aarya\\Downloads\\FLOODMAP\\flood_maps",
+    "count": 150,
+    "all_open": true
+  }
+}

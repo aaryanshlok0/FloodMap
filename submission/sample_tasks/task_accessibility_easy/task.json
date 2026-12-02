@@ -1,0 +1,668 @@
+{
+  "task_id": "flood_submission_accessibility",
+  "created_at": "2026-12-02T16:44:23.026617+00:00",
+  "image_file": "image.png",
+  "question_type": "accessibility",
+  "question": "An ambulance starts at the hospital. Which houses can it still reach using available roads without crossing flooded or closed road segments? Respond with JSON: {\"reachable_houses\": [...], \"reasoning_summary\": \"...\"}.",
+  "expected_answer": {
+    "reachable_houses": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "reasoning_summary": "Derived from the unblocked road graph in the generated scene."
+  },
+  "ground_truth": {
+    "task_id": "flood_submission_accessibility",
+    "reachable_houses": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "unreachable_houses": [],
+    "reachable_house_count": 5,
+    "unreachable_house_count": 0,
+    "shortest_paths": {
+      "A": [
+        "hospital_access",
+        "N_0_4",
+        "N_0_3",
+        "N_0_2",
+        "house_A_access"
+      ],
+      "B": [
+        "hospital_access",
+        "N_0_4",
+        "N_1_4",
+        "N_2_4",
+        "N_3_4",
+        "N_3_3",
+        "N_3_2",
+        "house_B_access"
+      ],
+      "C": [
+        "hospital_access",
+        "N_0_4",
+        "N_0_3",
+        "N_0_2",
+        "N_0_1",
+        "N_0_0",
+        "N_1_0",
+        "house_C_access"
+      ],
+      "D": [
+        "hospital_access",
+        "N_0_4",
+        "N_0_3",
+        "N_0_2",
+        "N_0_1",
+        "N_1_1",
+        "N_2_1",
+        "N_3_1",
+        "house_D_access"
+      ],
+      "E": [
+        "hospital_access",
+        "N_0_4",
+        "N_0_3",
+        "N_0_2",
+        "N_0_1",
+        "N_1_1",
+        "house_E_access"
+      ]
+    }
+  },
+  "metadata": {
+    "seed": 202501,
+    "difficulty": "Difficulty.easy",
+    "grid_rows": 5,
+    "grid_columns": 5,
+    "num_houses": 5,
+    "num_roads": 46,
+    "num_bridges": 4,
+    "num_flooded_roads": 2,
+    "rotation": 0,
+    "label_density": "low",
+    "map_width": 800,
+    "map_height": 800,
+    "hospital_access_node": "hospital_access",
+    "house_ids": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "variant": null,
+    "changed_edge_id": null
+  },
+  "scene": {
+    "task_id": "flood_submission_accessibility",
+    "seed": 202501,
+    "difficulty": "easy",
+    "grid": {
+      "rows": 5,
+      "columns": 5
+    },
+    "hospital": {
+      "id": "HOSPITAL",
+      "access_node": "hospital_access"
+    },
+    "houses": [
+      {
+        "id": "A",
+        "access_node": "house_A_access"
+      },
+      {
+        "id": "B",
+        "access_node": "house_B_access"
+      },
+      {
+        "id": "C",
+        "access_node": "house_C_access"
+      },
+      {
+        "id": "D",
+        "access_node": "house_D_access"
+      },
+      {
+        "id": "E",
+        "access_node": "house_E_access"
+      }
+    ],
+    "roads": [
+      {
+        "id": "R0001",
+        "from": "N_0_0",
+        "to": "N_0_1",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0002",
+        "from": "N_0_1",
+        "to": "N_0_2",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0003",
+        "from": "N_0_2",
+        "to": "N_0_3",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0004",
+        "from": "N_0_3",
+        "to": "N_0_4",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0005",
+        "from": "N_1_0",
+        "to": "N_1_1",
+        "type": "flooded",
+        "status": "flooded",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": true
+      },
+      {
+        "id": "R0006",
+        "from": "N_1_1",
+        "to": "N_1_2",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0007",
+        "from": "N_1_2",
+        "to": "N_1_3",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0008",
+        "from": "N_1_3",
+        "to": "N_1_4",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0009",
+        "from": "N_2_0",
+        "to": "N_2_1",
+        "type": "closed_bridge",
+        "status": "closed",
+        "is_bridge": true,
+        "crosses_water": true,
+        "is_blocked": true
+      },
+      {
+        "id": "R0010",
+        "from": "N_2_1",
+        "to": "N_2_2",
+        "type": "bridge",
+        "status": "open",
+        "is_bridge": true,
+        "crosses_water": true,
+        "is_blocked": false
+      },
+      {
+        "id": "R0011",
+        "from": "N_2_2",
+        "to": "N_2_3",
+        "type": "closed_bridge",
+        "status": "closed",
+        "is_bridge": true,
+        "crosses_water": true,
+        "is_blocked": true
+      },
+      {
+        "id": "R0012",
+        "from": "N_2_3",
+        "to": "N_2_4",
+        "type": "closed_bridge",
+        "status": "closed",
+        "is_bridge": true,
+        "crosses_water": true,
+        "is_blocked": true
+      },
+      {
+        "id": "R0013",
+        "from": "N_3_0",
+        "to": "N_3_1",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0014",
+        "from": "N_3_1",
+        "to": "N_3_2",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0015",
+        "from": "N_3_2",
+        "to": "N_3_3",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0016",
+        "from": "N_3_3",
+        "to": "N_3_4",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0017",
+        "from": "N_4_0",
+        "to": "N_4_1",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0018",
+        "from": "N_4_1",
+        "to": "N_4_2",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0019",
+        "from": "N_4_2",
+        "to": "N_4_3",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0020",
+        "from": "N_4_3",
+        "to": "N_4_4",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0021",
+        "from": "N_0_0",
+        "to": "N_1_0",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0022",
+        "from": "N_0_1",
+        "to": "N_1_1",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0023",
+        "from": "N_0_2",
+        "to": "N_1_2",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0024",
+        "from": "N_0_3",
+        "to": "N_1_3",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0025",
+        "from": "N_0_4",
+        "to": "N_1_4",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0026",
+        "from": "N_1_0",
+        "to": "N_2_0",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0027",
+        "from": "N_1_1",
+        "to": "N_2_1",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0028",
+        "from": "N_1_2",
+        "to": "N_2_2",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0029",
+        "from": "N_1_3",
+        "to": "N_2_3",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0030",
+        "from": "N_1_4",
+        "to": "N_2_4",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0031",
+        "from": "N_2_0",
+        "to": "N_3_0",
+        "type": "flooded",
+        "status": "flooded",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": true
+      },
+      {
+        "id": "R0032",
+        "from": "N_2_1",
+        "to": "N_3_1",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0033",
+        "from": "N_2_2",
+        "to": "N_3_2",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0034",
+        "from": "N_2_3",
+        "to": "N_3_3",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0035",
+        "from": "N_2_4",
+        "to": "N_3_4",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0036",
+        "from": "N_3_0",
+        "to": "N_4_0",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0037",
+        "from": "N_3_1",
+        "to": "N_4_1",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0038",
+        "from": "N_3_2",
+        "to": "N_4_2",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0039",
+        "from": "N_3_3",
+        "to": "N_4_3",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0040",
+        "from": "N_3_4",
+        "to": "N_4_4",
+        "type": "normal",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0041",
+        "from": "house_A_access",
+        "to": "N_0_2",
+        "type": "driveway",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0042",
+        "from": "house_B_access",
+        "to": "N_3_2",
+        "type": "driveway",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0043",
+        "from": "house_C_access",
+        "to": "N_1_0",
+        "type": "driveway",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0044",
+        "from": "house_D_access",
+        "to": "N_3_1",
+        "type": "driveway",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0045",
+        "from": "house_E_access",
+        "to": "N_1_1",
+        "type": "driveway",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      },
+      {
+        "id": "R0046",
+        "from": "hospital_access",
+        "to": "N_0_4",
+        "type": "driveway",
+        "status": "open",
+        "is_bridge": false,
+        "crosses_water": false,
+        "is_blocked": false
+      }
+    ],
+    "nodes": [
+      "N_0_0",
+      "N_0_1",
+      "N_0_2",
+      "N_0_3",
+      "N_0_4",
+      "N_1_0",
+      "N_1_1",
+      "N_1_2",
+      "N_1_3",
+      "N_1_4",
+      "N_2_0",
+      "N_2_1",
+      "N_2_2",
+      "N_2_3",
+      "N_2_4",
+      "N_3_0",
+      "N_3_1",
+      "N_3_2",
+      "N_3_3",
+      "N_3_4",
+      "N_4_0",
+      "N_4_1",
+      "N_4_2",
+      "N_4_3",
+      "N_4_4",
+      "hospital_access",
+      "house_A_access",
+      "house_B_access",
+      "house_C_access",
+      "house_D_access",
+      "house_E_access"
+    ],
+    "flood_zones": [],
+    "rivers": [
+      {
+        "orientation": "horizontal",
+        "index": 2,
+        "width": 1
+      }
+    ],
+    "bridges": [
+      "R0009",
+      "R0010",
+      "R0011",
+      "R0012"
+    ],
+    "visual_config": {
+      "rotation": 0,
+      "label_density": "low",
+      "map_width": 800,
+      "map_height": 800
+    },
+    "paired": null,
+    "metadata": {
+      "house_access_nodes": {
+        "A": "house_A_access",
+        "B": "house_B_access",
+        "C": "house_C_access",
+        "D": "house_D_access",
+        "E": "house_E_access"
+      },
+      "hospital_intersection": "N_0_4",
+      "flooded_road_ids": [
+        "R0005",
+        "R0031"
+      ]
+    }
+  }
+}

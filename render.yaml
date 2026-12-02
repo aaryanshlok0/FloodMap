@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: floodrescue-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: OPENROUTER_MODEL
+        value: google/gemma-4-31b-it:free
+      - key: ALLOWED_ORIGINS
+        value: https://floodrescue-frontend.onrender.com
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: floodrescue-data
+      mountPath: /data
+      sizeGB: 1
+
+  - type: web
+    name: floodrescue-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE
+        value: https://floodrescue-backend.onrender.com
