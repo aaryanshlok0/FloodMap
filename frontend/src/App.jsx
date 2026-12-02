@@ -8,6 +8,7 @@ import {
   analytics,
   models,
   listTasks,
+  BASE,
 } from "./api";
 
 const tabs = ["Generate", "Task Preview", "Evaluate", "Paired", "Analytics"];
@@ -238,7 +239,7 @@ function GenerateTab({ cfg, setCfg, onGenerate, onPaired, task, copyText, downlo
       {task && (
         <div className="result-grid">
           <img
-            src={task.image_url}
+            src={BASE + task.image_url}
             alt={`FloodRescue map ${task.task_id}`}
             className="map-image"
           />
@@ -327,7 +328,7 @@ function TaskPreviewTab({ task, tasks, refreshTasks }) {
 
       {loaded && (
         <div className="result-grid">
-          <img src={`/api/flood/image/${loaded.task_id}`} alt="map" className="map-image" />
+          <img src={`${BASE}/api/flood/image/${loaded.task_id}`} alt="map" className="map-image" />
           <div className="result-meta">
             <h3>{loaded.task_id}</h3>
             <p><strong>Difficulty:</strong> {loaded.difficulty}</p>
@@ -528,7 +529,7 @@ function PairedVersion({ title, imageUrl, houses }) {
   return (
     <div className="paired-version">
       <h3>{title}</h3>
-      <img src={imageUrl} alt={title} className="map-image" />
+      <img src={BASE + imageUrl} alt={title} className="map-image" />
       <p><strong>Reachable houses:</strong> {(houses || []).join(", ") || "none"}</p>
     </div>
   );
