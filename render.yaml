@@ -15,11 +15,7 @@ services:
       - key: ALLOWED_ORIGINS
         value: https://floodrescue-frontend.onrender.com
       - key: DATA_DIR
-        value: /data
-    disk:
-      name: floodrescue-data
-      mountPath: /data
-      sizeGB: 1
+        value: data
 
   - type: web
     name: floodrescue-frontend
