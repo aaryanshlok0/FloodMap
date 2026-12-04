@@ -39,7 +39,8 @@ def build_graph(scene: Scene, include_blocked: bool = False) -> nx.Graph:
             G.add_node(src)
         if tgt not in G:
             G.add_node(tgt)
-        G.add_edge(src, tgt, edge_id=road.id, road_type=road.type, status=road.status)
+        G.add_edge(src, tgt, edge_id=road.id, road_type=road.type, status=road.status,
+                    length=road.length, travel_time=road.travel_time)
     return G
 
 
@@ -67,7 +68,7 @@ def ground_truth(scene: Scene) -> Dict[str, Any]:
     for h in scene.houses:
         if h.access_node in reach:
             try:
-                path = nx.shortest_path(G, src, h.access_node)
+                path = nx.shortest_path(G, src, h.access_node, weight="travel_time")
                 shortest_paths[h.id] = path
             except Exception:
                 shortest_paths[h.id] = []

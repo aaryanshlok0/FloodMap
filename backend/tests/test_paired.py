@@ -31,3 +31,17 @@ def test_edge_critical():
     a, b, edge, o, m, gta, gtb = generate_pair(seed=13, difficulty="medium")
     # changed edge should be in roads
     assert any(r.id == edge for r in a.roads)
+
+
+def test_changed_road_is_visible():
+    """The changed road must be drawn, so the pair is answerable from the image."""
+    from PIL import ImageChops
+
+    from flood_rescue.renderer.map_renderer import render_scene
+
+    a, b, edge, o, m, gta, gtb = generate_pair(seed=10, difficulty="easy")
+    ia, ib = render_scene(a), render_scene(b)
+    # Skip the map title, which always differs by the A/B suffix.
+    diff = ImageChops.difference(ia, ib).crop((0, 60, ia.width, ia.height)).convert("L")
+    changed_pixels = sum(diff.histogram()[10:])
+    assert changed_pixels > 100, f"changed road {edge} is invisible in the rendered pair"

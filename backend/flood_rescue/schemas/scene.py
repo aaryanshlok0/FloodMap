@@ -39,6 +39,8 @@ class RoadSegment(BaseModel):
     is_bridge: bool = False
     crosses_water: bool = False
     is_blocked: bool = False
+    length: float = 1.0
+    travel_time: float = 1.0
 
     model_config = {"populate_by_name": True}
 
@@ -54,6 +56,31 @@ class RoadSegment(BaseModel):
 class HouseSpec(BaseModel):
     id: str
     access_node: str
+
+
+class ShelterSpec(BaseModel):
+    id: str
+    access_node: str
+    capacity: int = Field(ge=1)
+
+
+class DistrictSpec(BaseModel):
+    id: str
+    name: str
+    row_start: int
+    row_end: int
+    col_start: int
+    col_end: int
+
+
+class FloodZone(BaseModel):
+    id: str
+    level: str = "high"
+    row_start: float
+    row_end: float
+    col_start: float
+    col_end: float
+    source: str = "flooded_road"
 
 
 class VisualConfig(BaseModel):
@@ -72,9 +99,11 @@ class Scene(BaseModel):
     houses: List[HouseSpec]
     roads: List[RoadSegment]
     nodes: List[str] = []
-    flood_zones: List[Dict[str, Any]] = []
+    flood_zones: List[FloodZone] = []
     rivers: List[Dict[str, Any]] = []
     bridges: List[str] = []
+    shelters: List[ShelterSpec] = []
+    districts: List[DistrictSpec] = []
     visual_config: VisualConfig = VisualConfig()
     paired: Optional[Dict[str, Any]] = None
     metadata: Dict[str, Any] = {}

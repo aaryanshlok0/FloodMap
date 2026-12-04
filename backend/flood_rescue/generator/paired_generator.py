@@ -27,7 +27,11 @@ def find_critical_edge(scene: Scene) -> Optional[str]:
     base_gt = ground_truth(scene)
     base_set = set(base_gt["reachable_houses"])
     # candidate open, non-driveway? allow all open roads
-    candidates = [rd for rd in scene.roads if not is_blocked(rd)]
+    candidates = [
+        rd for rd in scene.roads
+        if not is_blocked(rd)
+        and "shelter_" not in rd.from_node and "shelter_" not in rd.to_node
+    ]
     # prefer roads that are not driveways? but driveways can be critical
     random.Random(scene.seed).shuffle(candidates)
     for rd in candidates:

@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import random
+import re
 from typing import Any, Dict, List, Optional, Tuple
 
 from flood_rescue.schemas.scene import (
-    Difficulty, GridSpec, HouseSpec, RoadSegment, RoadStatus, RoadType, Scene, VisualConfig,
+    Difficulty, DistrictSpec, FloodZone, GridSpec, HouseSpec, RoadSegment, RoadStatus,
+    RoadType, Scene, ShelterSpec, VisualConfig,
 )
 
 
@@ -63,6 +65,23 @@ def generate_scene(
         rivers.append({"orientation": "horizontal", "index": rows // 2, "width": 1})
         river_rows.add(rows // 2)
 
+    # Districts: the grid is split into four named quadrants so overlays can
+    # refer to a region instead of a single intersection.
+    districts: List[DistrictSpec] = []
+    mid_row = max(1, rows // 2)
+    mid_col = max(1, cols // 2)
+    quadrant_bounds = [
+        ("D1", "Northwest", 0, mid_row - 1, 0, mid_col - 1),
+        ("D2", "Northeast", 0, mid_row - 1, mid_col, cols - 1),
+        ("D3", "Southwest", mid_row, rows - 1, 0, mid_col - 1),
+        ("D4", "Southeast", mid_row, rows - 1, mid_col, cols - 1),
+    ]
+    for did, name, r0, r1, c0, c1 in quadrant_bounds:
+        districts.append(DistrictSpec(
+            id=did, name=name, row_start=r0, row_end=max(r0, r1),
+            col_start=c0, col_end=max(c0, c1),
+        ))
+
     # Build grid edges
     roads: List[RoadSegment] = []
     road_counter = [0]
@@ -85,6 +104,8 @@ def generate_scene(
                 id=new_road_id(), from_node=src, to_node=tgt,
                 type=rt, status=RoadStatus.open,
                 is_bridge=crosses, crosses_water=crosses,
+                length=1.35 if crosses else 1.0,
+                travel_time=1.8 if crosses else 1.0,
             ))
     # vertical edges
     for r in range(rows - 1):
@@ -97,6 +118,7 @@ def generate_scene(
                 id=new_road_id(), from_node=src, to_node=tgt,
                 type=RoadType.normal, status=RoadStatus.open,
                 is_bridge=False, crosses_water=False,
+                length=1.0, travel_time=1.0,
             ))
 
     # Convert some bridges to closed based on num_bridges? We have fixed bridge count from crossing rivers.
@@ -133,6 +155,7 @@ def generate_scene(
             id=new_road_id(), from_node=access, to_node=inter,
             type=RoadType.driveway, status=RoadStatus.open,
             is_bridge=False, crosses_water=False,
+            length=0.4, travel_time=0.8,
         ))
 
     # Hospital
@@ -142,10 +165,33 @@ def generate_scene(
         id=new_road_id(), from_node=hospital_access, to_node=hospital_inter,
         type=RoadType.driveway, status=RoadStatus.open,
         is_bridge=False, crosses_water=False,
+        length=0.4, travel_time=0.8,
     ))
 
+    # Emergency shelters: each one sits beside an intersection that no house
+    # already uses, exposes a capacity and is drawn like a destination.
+    shelter_nodes = all_intersections[num_houses + 1:] if len(all_intersections) > num_houses + 1 else []
+    shelters: List[ShelterSpec] = []
+    srng = random.Random(seed * 7919 + 13)
+    for si, inter in enumerate(shelter_nodes[:max(1, rows // 3)]):
+        sid = f"S{si + 1}"
+        access = f"shelter_{sid}_access"
+        shelters.append(ShelterSpec(
+            id=sid, access_node=access, capacity=srng.choice([40, 60, 80, 100, 120, 160]),
+        ))
+        roads.append(RoadSegment(
+            id=new_road_id(), from_node=access, to_node=inter,
+            type=RoadType.driveway, status=RoadStatus.open,
+            is_bridge=False, crosses_water=False,
+            length=0.4, travel_time=0.8,
+        ))
+
     # Flood some roads: choose non-driveway? allow any except maybe hospital driveway. Ensure not all.
-    candidate_roads = [rd for rd in roads if rd.type not in (RoadType.closed_bridge,)]
+    candidate_roads = [
+        rd for rd in roads
+        if rd.type not in (RoadType.closed_bridge,)
+        and "shelter_" not in rd.from_node and "shelter_" not in rd.to_node
+    ]
     # avoid flooding hospital driveway? allow but maybe keep
     rng.shuffle(candidate_roads)
     flooded_ids = set()
@@ -160,9 +206,35 @@ def generate_scene(
         flooded_ids.add(rd.id)
         flooded_count += 1
 
+    # Flood-zone polygons: a risk rectangle around flooded roads plus a fringe
+    # band along each river. Coordinates are grid cells, so the renderer can map
+    # them to pixels at any map size or rotation.
+    flood_zones: List[FloodZone] = []
+    road_by_id = {rd.id: rd for rd in roads}
+    grid_roads = [
+        rd for rd in (road_by_id[rid] for rid in sorted(flooded_ids))
+        if re.fullmatch(r"N_\d+_\d+", rd.from_node) and re.fullmatch(r"N_\d+_\d+", rd.to_node)
+    ]
+    for zone_index, rd in enumerate(grid_roads[:4], start=1):
+        r_from, c_from = map(int, rd.from_node.split("_")[1:])
+        r_to, c_to = map(int, rd.to_node.split("_")[1:])
+        flood_zones.append(FloodZone(
+            id=f"FZ{zone_index}", level="high", source="flooded_road",
+            row_start=min(r_from, r_to) - 0.4, row_end=max(r_from, r_to) + 0.4,
+            col_start=min(c_from, c_to) - 0.4, col_end=max(c_from, c_to) + 0.4,
+        ))
+    for zone_index, rv in enumerate(rivers, start=len(flood_zones) + 1):
+        row = rv.get("index", rows // 2)
+        flood_zones.append(FloodZone(
+            id=f"FZ{zone_index}", level="fringe", source="river",
+            row_start=row - 0.5, row_end=row + 0.5,
+            col_start=-0.2, col_end=cols - 0.8,
+        ))
+
     nodes = sorted(set(
         [_node_id(r, c) for r in range(rows) for c in range(cols)]
         + [h.access_node for h in houses]
+        + [s.access_node for s in shelters]
         + [hospital_access]
     ))
 
@@ -175,9 +247,11 @@ def generate_scene(
         houses=houses,
         roads=roads,
         nodes=nodes,
-        flood_zones=[],
+        flood_zones=flood_zones,
         rivers=rivers,
         bridges=[rd.id for rd in roads if rd.is_bridge],
+        shelters=shelters,
+        districts=districts,
         visual_config=VisualConfig(rotation=rotation, label_density=label_density, map_width=map_width, map_height=map_height),
         metadata={
             "house_access_nodes": house_access_nodes,
